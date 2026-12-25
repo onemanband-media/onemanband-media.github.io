@@ -10,6 +10,7 @@ def G(stem, pairs, tail=".png"):
     return [f"{a}/{S}{stem}{b}{tail}" for a, b in (p.split() for p in pairs.split(","))]
 # slug, grid title, page title, text, video, layout, thumbnail, gallery
 W = [
+("iheartradio-jingle-ball","iHeartRadio Jingle Ball 2026: Jonas Brothers","iHeartRadio Jingle Ball 2026: Jonas Brothers",["Eammon was a cameraman on the iHeartRadio Jingle Ball 2026, filming close-ups of the audience during the Jonas Brothers’ set."],"yt:STRBISo723I?start=1522","std",None,[]),
 ("7news-wash","7 News: Washington DC PTC","7 News: Washington DC PTCs",["Various piece to cameras filmed around Washington DC."],"yt:J6m88JtfCYQ","std","2e8faff5-7ffc-4a7f-bfe7-d9f23c51e3af/Screenshot+2026-03-30+at+9.56.20%E2%80%AFAM.png",[]),
 ("itv-news-3cam-iv","ITV News: 3 camera feature interview","ITV News: 3 camera feature interview",["Feature interview for ITV News"],None,"std","1122e6e4-fdf2-4276-941b-162f6eae59fc/IMG_6689.png",["1122e6e4-fdf2-4276-941b-162f6eae59fc/IMG_6689.png","9610b2f8-21e8-4f98-ad08-df9f03b41ed6/IMG_6687.jpg","b5a29517-7ecc-4a9c-aa1e-7d91cc11620b/IMG_6690.jpg"]),
 ("itv-news-lives","ITV News: various lives","ITV News: various liveshots",["Various live shots filmed around Washington DC."],None,"std","070f9013-6321-4acd-8135-906ce2cf7cbd/IMG_5595.png",["070f9013-6321-4acd-8135-906ce2cf7cbd/IMG_5595.png"]),
@@ -63,7 +64,10 @@ def page(path,title,cur,body,desc="Award winning cameraman and video-journalist 
 L=[(n,reg(f"logo-{i:02}.png",s)) for i,(n,s) in enumerate(LOGOS)]
 strip=lambda alt:"<div"+("" if alt else ' aria-hidden="true"')+">"+"".join(f'<img src="{u}" alt="{e(n) if alt else ""}">' for n,u in L)+"</div>"
 for n,s in EXTRA: reg(n,s)
-grid="".join(f'<a href="/work-1/{w[0]}/"><img src="{reg(w[0]+".jpg",w[6])}" alt="" loading="{"eager" if i<4 else "lazy"}" width="1280" height="720"><h3>{e(w[1])}</h3></a>\n' for i,w in enumerate(W))
+def thumb(i,w):
+    if not w[6]: return f'<div class="tile" aria-hidden="true">{e(w[1]).replace(": ","<br>")}</div>'
+    return f'<img src="{reg(w[0]+".jpg",w[6])}" alt="" loading="{"eager" if i<4 else "lazy"}" width="1280" height="720">'
+grid="".join(f'<a href="/work-1/{w[0]}/">{thumb(i,w)}<h3>{e(w[1])}</h3></a>\n' for i,w in enumerate(W))
 page("index.html",BRAND,"Work",f'''<div class="logos"><div class="track">{strip(1)}{strip(0)}</div></div>
 <div class="intro"><img src="/img/eammon-2.jpg" alt="Eammon operating a Sony cinema camera" width="800" height="800"><div><h1>Award winning cameraman and video-journalist based in Washington, DC</h1><p>Sony FX6 and FX3, LiveU 300 and White House Hard Press Pass.</p></div></div>
 <hr><h2 class="recent">Recent work</h2>
